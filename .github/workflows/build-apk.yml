@@ -24,8 +24,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Pasang Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Pasang Capacitor & Plugin Audio TTS
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Sediakan fail web (www)
         run: |
