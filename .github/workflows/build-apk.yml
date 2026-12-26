@@ -24,57 +24,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Pasang Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Pasang Capacitor & Plugin Audio TTS
-        run: npm install --legacy-peer-deps
-
-      - name: Sediakan fail web (www)
-        run: |
-          mkdir -p www
-          cp "study bi dan arb.html" www/index.html
-          cp capacitor-audio-bridge.js www/
-
-      - name: Jana projek Android & Sync Capacitor
-        run: |
-          npx cap add android
-          npx cap sync android
-
-      - name: Bina Fail APK (Debug)
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Muat naik Fail APK untuk dimuat turun
-        uses: actions/upload-artifact@v4
-        name: Bina APK Android Capacitor
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build-android:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Muat turun kod dari repositori
-        uses: actions/checkout@v4
-
-      - name: Pasang Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Pasang Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
       - name: Terima lesen Android SDK sedia ada
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
@@ -101,7 +50,5 @@ jobs:
       - name: Muat naik Fail APK untuk dimuat turun
         uses: actions/upload-artifact@v4
         with:
-          name: Orbita-3D-Audio-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk        with:
           name: Orbita-3D-Audio-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
