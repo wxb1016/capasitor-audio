@@ -3,14 +3,13 @@
   "version": "1.0.0",
   "description": "Aplikasi Pembelajaran Interaktif UDL Orbita 3D dengan Audio Native Capacitor",
   "scripts": {
-    "build": "mkdir -p www && cp \"study bi dan arb.html\" www/index.html",
+    "build": "mkdir -p www && cp \"study bi dan arb.html\" www/index.html && cp capacitor-audio-bridge.js www/",
     "sync": "npm run build && npx cap sync"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^6.0.0",
     "@capacitor/android": "^6.0.0",
-    "@capacitor/core": "^6.0.0",
-    "@capacitor/ios": "^6.0.0"
+    "@capacitor/core": "^6.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.0.0"
