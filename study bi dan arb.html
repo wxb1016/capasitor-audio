@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="ms" data-theme="aurora" data-font="normal" data-contrast="normal" data-dyslexia="off" data-motion="normal">
 <head>
-  <meta charset="UTF-8" />
+  <script src="capacitor-audio-bridge.js"></script>  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Orbita 3D: Permainan Pembelajaran Interaktif Bahasa Inggeris, Bahasa Arab & Bahasa Melayu berasaskan UDL dengan 8 Unit (800 Kad), Orbit 3D Menu, Orbit Flashcard & Audio." />
   <title>Orbita 3D • Pembelajaran Interaktif UDL (EN · AR · BM)</title>
@@ -722,8 +722,21 @@
       transform: rotateX(78deg);
       pointer-events: none;
     }
+function speak(text, lang = "en", customRate = null, btnEl = null) {
+  if (state.settings.muted) { toast("Audio sedang dibisukan 🔇"); return Promise.resolve(); }
 
-    .orbit-slot {
+  // Guna Native Capacitor TTS jika dijalankan sebagai aplikasi Android / iOS
+  if (window.CapacitorAudioBridge && window.CapacitorAudioBridge.isNative) {
+    return window.CapacitorAudioBridge.speak(
+      text,
+      lang,
+      customRate || Number(state.settings.rate) || 0.9,
+      btnEl
+    );
+  }
+
+  if (!("speechSynthesis" in window)) { toast("Pelayar tidak menyokong bacaan audio automatik."); return Promise.resolve(); }
+  // ... baki kod sedia ada ...    .orbit-slot {
       position: absolute;
       width: min(370px, 86vw);
       height: clamp(350px, 52vh, 415px);
